@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Gina Maryana! 🎂</title>
+    <!-- Google Fonts untuk tampilan lebih keren -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Library Confetti untuk efek kejutan -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        /* Efek balon berterbangan */
+        .balloon {
+            position: fixed;
+            font-size: 2rem;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 6s ease-in infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(20deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Header dengan countdown */
+        .hero {
+            text-align: center;
+            padding: 50px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .age-badge {
+            background: #ff6b6b;
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+        }
+        
+        .countdown {
+            font-size: 2rem;
+            font-weight: 300;
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .countdown span {
+            font-weight: 700;
+            color: #ffe66d;
+        }
+        
+        /* Foto profil */
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 20px auto;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-photo:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Galeri foto */
+        .gallery {
+            margin: 50px 0;
+        }
+        
+        .gallery h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            aspect-ratio: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Surat cinta */
+        .love-letter {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 50px 0;
+            backdrop-filter: blur(5px);
+        }
+        
+        .love-letter h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .typewriter {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            min-height: 200px;
+            border-right: 3px solid white;
+            animation: blinkCursor 0.75s step-end infinite;
+        }
+        
+        @keyframes blinkCursor {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: white; }
+        }
+        
+        /* Tombol kejutan */
+        .surprise-btn {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #fe6b8b 30%, #ff8e53 90%);
+            border: none;
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            border: 2px solid white;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #fe6b8b 50%, #ff8e53 80%);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        /* Musik kontrol - disembunyikan tapi tetap jalan */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(0,0,0,0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            border: 2px solid white;
+        }
+        
+        .music-control:hover {
+            background: rgba(0,0,0,0.8);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .countdown {
+                font-size: 1.5rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="profile-photo">
+            <!-- GANTI: foto profil Gina. Bisa pake link online atau file lokal -->
+            <img src="gina.jpg" alt="Foto Gina Maryana">
+        </div>
+        
+        <div class="age-badge">
+            🎂 Gina Maryana - 27 Tahun! 🎂
+        </div>
+        
+        <h1>Selamat Ulang Tahun Sayang! ❤️</h1>
+        
+        <!-- Countdown -->
+        <div class="countdown">
+            <div>Cie bentar lagi kita ketemu hehe</div>
+            <div style="margin-top: 15px;">
+                <span id="days">00</span> Hari 
+                <span id="hours">00</span> Jam 
+                <span id="minutes">00</span> Menit 
+                <span id="seconds">00</span> Detik
+            </div>
+        </div>
+    </div>
+    
+    <!-- Galeri Foto -->
+    <div class="gallery">
+        <h2>🤭 Cieeee foto apa nichhhhh</h2>
+        <div class="gallery-grid">
+            <!-- GANTI: 6 foto kalian. Bisa dari link online atau file lokal -->
+            <div class="gallery-item"><img src="gina1.jpg" alt="Wedding hehe"></div>
+            <div class="gallery-item"><img src="gina6.jpg" alt="Wedding hehe 2"></div>
+            <div class="gallery-item"><img src="gina3.jpg" alt="Wedding hehe 3"></div>
+            <div class="gallery-item"><img src="gina4.jpg" alt="Wedding hehe 4"></div>
+            <div class="gallery-item"><img src="gina2.jpg" alt="Wedding hehe 5"></div>
+            <div class="gallery-item"><img src="gina5.jpg" alt="Wedding hehe 6"></div>
+        </div>
+    </div>
+    
+    <!-- Surat Cinta dengan Efek Ketik -->
+    <div class="love-letter">
+        <h2>💌 Untuk Sayangku, Gina Maryana</h2>
+        <div id="typewriter-text" class="typewriter"></div>
+    </div>
+    
+    <!-- Tombol Kejutan -->
+    <div class="surprise-btn">
+        <button onclick="bigSurprise()">🎁 Klik untuk Kejutan Spesial! 🎁</button>
+    </div>
+</div>
+
+<!-- Musik Latar (otomatis, tapi butuh interaksi pertama) -->
+<audio id="bg-music" loop>
+    <!-- GANTI: link lagu favorit Gina. Bisa dari file lokal -->
+    <source src="paul-ilvy.mp3" type="audio/mpeg">
+    Browser tidak mendukung audio
+</audio>
+
+<!-- Floating Balloons (dibuat oleh JavaScript) -->
+<div id="balloon-container"></div>
+
+<!-- Tombol kontrol musik -->
+<div class="music-control" onclick="toggleMusic()">
+    <span id="music-icon">🔊</span>
+</div>
+
+<script>
+    // ==================== DATA GINA MARYANA ====================
+    const TARGET_DATE = new Date('April 11, 2026 10:00:00');
+    const NAMA_PACAR = 'Calon Ibu dari anakku';
+    const NAMA_KAMU = 'Hendrik Rustandi'; 
+    const ISI_SURAT = `Hai ${NAMA_PACAR},
+
+Selamat ulang tahun yang ke-27 ya, sayang. Maaf tahun ini kita belum bisa rayain bareng lagi sayang. 
+
+Sayang kamu tau ga? kamu itu adalah orang terbaik yang pernah hadir di hidup aku. Maaf ya aku gabisa merangkai kata-kata dan aku juga tidak romantis seperti cowok diluaran sana, tapi aku selalu mengusahakan apapun itu demi kamu bahagia bersama aku. 
+
+Doaku di hari spesial ini, semoga kamu makin dewasa, makin cantik (kayak sekarang juga udah cantik sih), dan makin sayang sama aku hehe, semoga kamu selalu sehat, bahagia, dan semua mimpi-mimpimu tercapai.
+
+Makasih udah selalu sabar, selalu support aku, dan selalu jadi alasan aku tersenyum meskipun lagi pengen marah.Aku akan selalu ada buat kamu, di manapun dan kapanpun.
+
+I love you more than words can say. Happy birthday, sayangku Gina! 🎂❤️
+
+Dari calon suami kamu yang selalu sayang kamu,
+${NAMA_KAMU}`;
+    
+    // ==================== FUNGSI COUNTDOWN ====================
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const target = TARGET_DATE.getTime();
+        const distance = target - now;
+        
+        if (distance < 0) {
+            document.getElementById('days').innerHTML = '00';
+            document.getElementById('hours').innerHTML = '00';
+            document.getElementById('minutes').innerHTML = '00';
+            document.getElementById('seconds').innerHTML = '00';
+            return;
+        }
+        
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        document.getElementById('days').innerHTML = days.toString().padStart(2, '0');
+        document.getElementById('hours').innerHTML = hours.toString().padStart(2, '0');
+        document.getElementById('minutes').innerHTML = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds').innerHTML = seconds.toString().padStart(2, '0');
+    }
+    
+    // Update countdown tiap detik
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    
+    // ==================== EFEK TYPEWRITER ====================
+    let i = 0;
+    const speed = 50; // kecepatan ngetik (ms)
+    const typewriterElement = document.getElementById('typewriter-text');
+    
+    function typeWriter() {
+        if (i < ISI_SURAT.length) {
+            typewriterElement.innerHTML += ISI_SURAT.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        }
+    }
+    
+    // Mulai efek ngetik pas halaman diload
+    window.onload = function() {
+        typeWriter();
+        // Mulai bikin balon random
+        setInterval(createBalloon, 800);
+    };
+    
+    // ==================== EFEK BALON ====================
+    function createBalloon() {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        balloon.innerHTML = ['🎈', '🎈', '🎈', '🎈', '🎉', '🎊'][Math.floor(Math.random() * 6)];
+        balloon.style.left = Math.random() * 100 + 'vw';
+        balloon.style.animationDuration = (Math.random() * 3 + 4) + 's'; // 4-7 detik
+        balloon.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+        
+        document.getElementById('balloon-container').appendChild(balloon);
+        
+        // Hapus balon setelah animasi selesai
+        setTimeout(() => {
+            balloon.remove();
+        }, 7000);
+    }
+    
+    // ==================== FUNGSI KEJUTAN ====================
+    function bigSurprise() {
+        // Efek confetti
+        confetti({
+            particleCount: 200,
+            spread: 100,
+            origin: { y: 0.6 }
+        });
+        
+        // Tambah confetti tambahan
+        setTimeout(() => {
+            confetti({
+                particleCount: 150,
+                spread: 120,
+                origin: { y: 0.5, x: 0.2 }
+            });
+            confetti({
+                particleCount: 150,
+                spread: 120,
+                origin: { y: 0.5, x: 0.8 }
+            });
+        }, 200);
+        
+        // Pop-up kejutan
+        alert(`🎂 SELAMAT ULANG TAHUN GINA! 🎂\n\n27 TAHUN! Bentar lagi jadi istri aku yang sholehah yaaa ❤️`);
+        
+        // Coba mainin musik (butuh interaksi user)
+        const music = document.getElementById('bg-music');
+        music.play().catch(e => {
+            alert('Klik di layar dulu ya biar musiknya bisa jalan! 🎵');
+        });
+    }
+    
+    // ==================== KONTROL MUSIK ====================
+    function toggleMusic() {
+        const music = document.getElementById('bg-music');
+        const icon = document.getElementById('music-icon');
+        
+        if (music.paused) {
+            music.play().catch(e => {
+                alert('Coba klik tombol kejutan dulu untuk mulai musik!');
+            });
+            icon.innerHTML = '🔊';
+        } else {
+            music.pause();
+            icon.innerHTML = '🔈';
+        }
+    }
+    
+    // ==================== INTERAKSI PERTAMA UNTUK MUSIK ====================
+    // Browser blokir autoplay, jadi kita minta user klik sekali
+    document.body.addEventListener('click', function initMusic() {
+        const music = document.getElementById('bg-music');
+        // Coba play, tapi kalo gagal gapapa (nanti lewat tombol)
+        music.play().catch(e => {});
+        // Hapus listener setelah pertama kali
+        document.body.removeEventListener('click', initMusic);
+    }, { once: true });
+    
+</script>
+</body>
+</html>
